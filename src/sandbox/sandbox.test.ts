@@ -2,10 +2,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createSandbox } from "./sandbox.js";
 
-// jsdom neither parses `srcdoc` nor implements constructable stylesheets, so the
-// test harness fills both gaps on a real <iframe>: the srcdoc setter writes the
-// body markup into the frame document and fires `load`, and the frame realm
-// gets a recording CSSStyleSheet double.
+// jsdom does not parse `srcdoc`, and its `adoptedStyleSheets` accepts only its own
+// CSSStyleSheet objects, so the test harness works around both on a real <iframe>:
+// the srcdoc setter writes the body markup into the frame document and fires
+// `load`, the frame realm gets a recording CSSStyleSheet double, and each frame
+// document gets a plain `adoptedStyleSheets` slot that accepts the double.
 
 class FakeSheet {
   static instances: FakeSheet[] = [];
@@ -28,10 +29,12 @@ function mountFrame({ freshDocuments = false } = {}): HTMLIFrameElement {
   document.body.append(iframe);
   const win = iframe.contentWindow as unknown as { CSSStyleSheet: typeof FakeSheet };
   win.CSSStyleSheet = FakeSheet;
+  if (iframe.contentDocument) acceptFakeSheets(iframe.contentDocument);
   if (freshDocuments) {
-    let current = document.implementation.createHTMLDocument("");
+    const fresh = (): Document => acceptFakeSheets(document.implementation.createHTMLDocument(""));
+    let current = fresh();
     Object.defineProperty(iframe, "contentDocument", { get: () => current });
-    iframe.addEventListener("srcdoc-set", () => (current = document.implementation.createHTMLDocument("")));
+    iframe.addEventListener("srcdoc-set", () => (current = fresh()));
   }
   let srcdoc = "";
   Object.defineProperty(iframe, "srcdoc", {
@@ -46,6 +49,12 @@ function mountFrame({ freshDocuments = false } = {}): HTMLIFrameElement {
     },
   });
   return iframe;
+}
+
+/** Give `doc` an `adoptedStyleSheets` slot that takes the FakeSheet double. */
+function acceptFakeSheets(doc: Document): Document {
+  Object.defineProperty(doc, "adoptedStyleSheets", { value: [], writable: true, configurable: true });
+  return doc;
 }
 
 /** The frame document's element with this data-id. */

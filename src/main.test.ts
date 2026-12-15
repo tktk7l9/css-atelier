@@ -58,6 +58,16 @@ vi.mock("./engine/content/index.js", async (importOriginal) => {
   };
 });
 
+/**
+ * Accessible name of a catalogue row. With the app stylesheet applied, jsdom 31
+ * blockifies the absolutely positioned `.sr-only` status, so the name gains a
+ * space before it, as it does in browsers.
+ */
+function rowName(title: string, status: string): RegExp {
+  const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`^${literal(title)}\\s?${literal(status)}$`);
+}
+
 /** Hold the next load of `id` until the returned function is called. */
 function hold(id: string): () => void {
   let release = (): void => void 0;
@@ -158,7 +168,7 @@ describe("shell", () => {
   it("opens a lesson from the catalogue, deep-links it and shows the way back", async () => {
     const user = userEvent.setup();
     await atCatalogue();
-    await user.click(getByRole(mainEl(), "button", { name: `${FIRST.title}（未完了）` }));
+    await user.click(getByRole(mainEl(), "button", { name: rowName(FIRST.title, "（未完了）") }));
     expect(location.hash).toBe(`#${FIRST.id}`);
     await atLesson(FIRST.id);
     expect(fakes.created).toBe(1);
