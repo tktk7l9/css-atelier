@@ -44,15 +44,15 @@ vi.mock("./concepts.js", () => {
 
 import { createVisualizer } from "./index.js";
 
-const observed: { targets: Element[]; disconnected: number; trigger: () => void } = {
+const observed: { targets: Element[]; disconnected: number; trigger: (width?: number) => void } = {
   targets: [],
   disconnected: 0,
   trigger: () => void 0,
 };
 
 class FakeResizeObserver {
-  constructor(private readonly cb: () => void) {
-    observed.trigger = () => this.cb();
+  constructor(private readonly cb: (entries: { contentRect: { width: number; height: number } }[]) => void) {
+    observed.trigger = (width = 300) => this.cb([{ contentRect: { width, height: width } }]);
   }
   observe(target: Element): void {
     observed.targets.push(target);
@@ -87,9 +87,10 @@ afterEach(() => {
 });
 
 describe("createVisualizer", () => {
-  it("watches the canvas size and renders every frame", async () => {
+  it("watches the canvas size and draws again after a resize", async () => {
     const canvas = document.createElement("canvas");
     const viz = createVisualizer(canvas, true);
+    viz.setConcept("grid");
     expect(observed.targets).toEqual([canvas]);
     observed.trigger();
     expect(fakes.state.resizes).toBe(1);
@@ -97,7 +98,47 @@ describe("createVisualizer", () => {
     expect(fakes.state.resizes).toBe(2);
     await frame();
     await frame();
-    expect(fakes.state.renders).toBeGreaterThanOrEqual(1);
+    expect(fakes.state.renders).toBe(1);
+    viz.dispose();
+  });
+
+  it("draws nothing without a concept or while the canvas is hidden, and resumes when shown", async () => {
+    const viz = createVisualizer(document.createElement("canvas"), false);
+    await frame();
+    await frame();
+    expect(fakes.state.renders).toBe(0);
+
+    viz.setConcept("grid");
+    await frame();
+    await frame();
+    const drawn = fakes.state.renders;
+    expect(drawn).toBeGreaterThanOrEqual(1);
+
+    observed.trigger(0); // back on the catalogue: the canvas is out of the page
+    await frame();
+    await frame();
+    expect(fakes.state.renders).toBe(drawn);
+
+    observed.trigger();
+    await frame();
+    await frame();
+    expect(fakes.state.renders).toBeGreaterThan(drawn);
+    viz.dispose();
+  });
+
+  it("with reduced motion draws once per change, and once more after the GPU comes back", async () => {
+    const canvas = document.createElement("canvas");
+    const viz = createVisualizer(canvas, true);
+    viz.setConcept("grid");
+    for (let i = 0; i < 3; i++) await frame();
+    expect(fakes.state.renders).toBe(1);
+    viz.update(signals("grid"));
+    for (let i = 0; i < 3; i++) await frame();
+    expect(fakes.state.renders).toBe(2);
+    canvas.dispatchEvent(new Event("webglcontextrestored"));
+    await frame();
+    await frame();
+    expect(fakes.state.renders).toBe(3);
     viz.dispose();
   });
 

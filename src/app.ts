@@ -150,6 +150,9 @@ export function createApp(callbacks: AppCallbacks): AppController {
 
   const sandbox: Sandbox = createSandbox(iframe);
   let visualizer: Visualizer | null = null;
+  // One load for every caller: two 3D lessons opened in quick succession must
+  // not put two renderers on the same canvas.
+  let vizLoading: Promise<Visualizer> | null = null;
   // Set once creating the visualizer has failed, so later 3D lessons show the
   // note right away instead of trying (and failing) again on every open.
   let vizUnavailable = false;
@@ -385,16 +388,21 @@ export function createApp(callbacks: AppCallbacks): AppController {
       visualizer?.setConcept("none");
     } else if (!vizUnavailable) {
       if (!visualizer) {
+        vizLoading ??= import("./viz/index.js").then((m) => m.createVisualizer(canvas, callbacks.reducedMotion));
         try {
-          const { createVisualizer } = await import("./viz/index.js");
-          visualizer = createVisualizer(canvas, callbacks.reducedMotion);
+          visualizer = await vizLoading;
         } catch {
           // Three.js could not create its renderer after all (the context was
           // refused), or the 3D code failed to load: carry on without the 3D view.
           vizUnavailable = true;
-          stage.classList.add("hidden");
-          vizNote.classList.remove("hidden");
+          if (current === lesson) {
+            stage.classList.add("hidden");
+            vizNote.classList.remove("hidden");
+          }
         }
+        // The learner moved on while the 3D code loaded. Carrying on would put
+        // this lesson's preview and drawing under the newer lesson's heading.
+        if (current !== lesson) return;
       }
       visualizer?.setConcept(lesson.viz.concept);
     }

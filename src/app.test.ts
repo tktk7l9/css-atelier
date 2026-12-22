@@ -229,6 +229,24 @@ describe("createApp: opening a lesson", () => {
     }
   });
 
+  it("keeps the newer lesson when an older one is still loading its 3D view", async () => {
+    const { app, root } = mount();
+    const older = app.open(loaded(PADDING)); // waits for the 3D code
+    const newer = app.open(loaded(CLASS));
+    await Promise.all([older, newer]);
+    expect(getByRole(root, "heading", { level: 1 }).textContent).toBe(loaded(CLASS).title);
+    // Only the newer lesson reaches the preview; the older one used to replace it.
+    expect(fakes.state.loaded.map((l) => l.html)).toEqual([loaded(CLASS).challenge.starterHTML]);
+    expect(fakes.state.viz.concepts).toEqual([]);
+  });
+
+  it("creates one visualizer when two 3D lessons are opened in quick succession", async () => {
+    const { app } = mount();
+    await Promise.all([app.open(loaded(PADDING)), app.open(loaded("flexbox-justify-center"))]);
+    expect(fakes.state.viz.created).toBe(1);
+    expect(fakes.state.viz.concepts).toEqual(["flexbox"]);
+  });
+
   it("loads the 3D visualizer only for 3D lessons and tears the scene down for 2D ones", async () => {
     const { app, root } = mount({ reducedMotion: true });
     const stage = root.querySelector(".viz__stage") as HTMLElement;

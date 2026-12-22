@@ -93,14 +93,39 @@ describe("createEditor", () => {
     expect(seen.at(-1)).toBe("a  b");
   });
 
-  it("Tab replaces a selection with the indentation", async () => {
+  it("Tab on a selection indents its lines and keeps the text selected", async () => {
     const user = userEvent.setup();
     const { editor, textarea } = mount();
     editor.setValue("abcd");
     await user.click(textarea);
     textarea.setSelectionRange(1, 3);
     await user.keyboard("{Tab}");
-    expect(textarea.value).toBe("a  d");
+    expect(textarea.value).toBe("  abcd");
+    expect(textarea.value.slice(textarea.selectionStart, textarea.selectionEnd)).toBe("bc");
+  });
+
+  it("Tab goes through the browser's own editing, so ⌘/Ctrl+Z can undo it", async () => {
+    const user = userEvent.setup();
+    const { editor, textarea } = mount();
+    const seen: string[] = [];
+    editor.onInput((v) => seen.push(v));
+    editor.setValue("ab");
+    await user.click(textarea);
+    textarea.setSelectionRange(2, 2);
+    // jsdom has no execCommand; a browser replaces the selection and fires `input` itself.
+    const exec = vi.fn((_command: string, _ui: boolean, text: string) => {
+      textarea.setRangeText(text);
+      textarea.dispatchEvent(new Event("input"));
+      return true;
+    });
+    Object.assign(document, { execCommand: exec });
+    try {
+      await user.keyboard("{Tab}");
+    } finally {
+      Reflect.deleteProperty(document, "execCommand");
+    }
+    expect(exec).toHaveBeenCalledWith("insertText", false, "  ");
+    expect(seen).toEqual(["ab  "]);
   });
 
   it("Shift+Tab removes up to two leading spaces of the current line", async () => {
