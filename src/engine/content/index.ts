@@ -66,8 +66,9 @@ import type { Lesson, LessonMeta, Track, TrackId, TrackMeta } from "./types.js";
  * tracks follow the card rows; negative margins follow container queries in
  * practice (the breakout lesson uses cqi); and math functions in practice
  * come after the math functions they use.
- * Sibling functions come last: they use calc(), animations and transforms from
- * earlier tracks. Style queries follow container queries in practice, form
+ * Sibling functions come last but one: they use calc(), animations and
+ * transforms from earlier tracks; the value functions (attr() with a type,
+ * progress(), random()) follow them. Style queries follow container queries in practice, form
  * polish follows the form styling track, details follow the ARIA states, ruby
  * follows the text tracks, the first letter and line follow typesetting, easing
  * follows keyframes (with the same paused frames), user preferences follow the
@@ -75,6 +76,11 @@ import type { Lesson, LessonMeta, Track, TrackId, TrackMeta } from "./types.js";
  * list markers (their counters), and background boxes follow background images.
  * Anchors in practice follow the anchor basics, and the fine text adjustments
  * follow the first letter and line.
+ * shape() follows the clip and mask basics, whose polygon() it extends; shadows,
+ * blends and masks on cut-out shapes follow the filters; the text metrics follow
+ * the fine text adjustments; motion paths follow easing (with the same paused
+ * frames as the keyframes); and scroll-driven animations follow the entry
+ * animations, since both decide when a keyframe animation runs.
  *
  * This catalogue (titles, summaries, emoji and lesson titles) is all the first
  * screen needs, so it is the only content in the initial bundle. Each track's
@@ -341,6 +347,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "tabular-nums", title: "数字の幅をそろえる: font-variant-numeric" },
       { id: "line-break-strict", title: "行頭の小さな文字を避ける: line-break" },
       { id: "hyphens-auto", title: "英文を区切って折り返す: hyphens" },
+    ],
+  },
+  {
+    id: "text-metrics",
+    title: "文字の高さに合わせる（text-box・cap・font-size-adjust）",
+    summary: "行の高さに含まれる上下のすき間を text-box で切り取り、アイコンを大文字の高さ（1cap）にそろえ、書体が混ざっても小文字の高さを font-size-adjust でそろえる。",
+    emoji: "🎩",
+    lessons: [
+      { id: "text-box-trim", title: "文字の上下のすき間を切り取る: text-box" },
+      { id: "cap-unit-icon", title: "大文字の高さにそろえる: cap" },
+      { id: "font-size-adjust-mixed", title: "混ざった書体の大きさをそろえる: font-size-adjust" },
     ],
   },
   {
@@ -986,6 +1003,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "shape-function",
+    title: "曲線で切り抜く（shape()）",
+    summary: "clip-path: shape() で、% と calc() を使った曲線・円弧・相対の線を書き、幅が変わっても崩れない波形、切り欠きのあるチケット、矢印のラベルを作る。",
+    emoji: "🌊",
+    lessons: [
+      { id: "shape-wave", title: "幅に合わせて伸びる波形: path() を shape() に" },
+      { id: "shape-arc-ticket", title: "まるい切り欠き: arc" },
+      { id: "shape-by-tag", title: "いまの点からの距離で書く: to と by" },
+    ],
+  },
+  {
     id: "filters",
     title: "フィルターと合成",
     summary: "filter・backdrop-filter・mix-blend-mode で、写真加工のような効果を CSS だけで。",
@@ -994,6 +1022,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "filter-functions", title: "白黒にしてぼかす: filter" },
       { id: "filter-backdrop", title: "すりガラス: backdrop-filter" },
       { id: "blend-multiply", title: "色を重ねて混ぜる: mix-blend-mode" },
+    ],
+  },
+  {
+    id: "cutout-effects",
+    title: "切り抜いた形の影と縁（drop-shadow()・mask-composite）",
+    summary: "切り抜いた形に沿った影を親の drop-shadow() で付け、background-blend-mode で写真を 1 色にそろえ、mask-composite: exclude でグラデーションの縁だけを残す。",
+    emoji: "🪞",
+    lessons: [
+      { id: "drop-shadow-parent", title: "切り抜いた形に影を付ける: 親に drop-shadow()" },
+      { id: "background-blend-tint", title: "写真を 1 色にそろえる: background-blend-mode" },
+      { id: "mask-gradient-border", title: "縁だけを残す: mask-composite: exclude" },
     ],
   },
   {
@@ -1106,6 +1145,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "motion-path",
+    title: "道に沿って置く・動かす（offset-path）",
+    summary: "offset-path で道を決め、offset-distance でその上のどこに置くかを指定する。円の縁に印を付け、offset-rotate で向きをそろえ、曲がった道の上を動かす。",
+    emoji: "🚂",
+    lessons: [
+      { id: "offset-path-badge", title: "円の縁に置く: offset-path と offset-distance" },
+      { id: "offset-rotate-dial", title: "向きをそろえる: offset-rotate" },
+      { id: "offset-distance-animate", title: "曲がった道を進ませる: path() と offset-distance" },
+    ],
+  },
+  {
     id: "entry-animations",
     title: "出現と退場のアニメーション",
     summary: "@starting-style と allow-discrete で、display: none からの出入りを滑らかに。",
@@ -1113,6 +1163,17 @@ export const TRACKS: readonly TrackMeta[] = [
     lessons: [
       { id: "entry-starting-style", title: "現れる瞬間の出発点: @starting-style" },
       { id: "exit-allow-discrete", title: "消えるときも滑らかに: transition-behavior" },
+    ],
+  },
+  {
+    id: "scroll-driven",
+    title: "スクロールに合わせて動かす（scroll()・view()・animation-range）",
+    summary: "アニメーションを時間ではなくスクロールで進め、読んだ量を示すバー、見えてきたら現れるカード、最初の 100px だけで変わるヘッダーを、スクリプトなしで作る。",
+    emoji: "🎢",
+    lessons: [
+      { id: "scroll-progress-bar", title: "読んだ量を示すバー: animation-timeline: scroll()" },
+      { id: "view-fade-in", title: "見えてきたら現れる: view() と animation-range" },
+      { id: "scroll-range-header", title: "最初の 100px だけで変わる: animation-range に長さ" },
     ],
   },
   {
@@ -1169,6 +1230,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "sibling-count-ring", title: "数に合わせて等分する: sibling-count()" },
     ],
   },
+  {
+    id: "value-functions",
+    title: "HTML の値・割合・乱数を使う（attr() の型・progress()・random()）",
+    summary: "attr() に単位を付けて HTML の数値を幅に使い、progress() で画面幅を 0〜1 の割合に直し、random() で 1 枚ずつ傾きを変える。2026 年に主要ブラウザがそろった関数。",
+    emoji: "🎲",
+    lessons: [
+      { id: "attr-typed-width", title: "HTML の数値を幅に使う: attr() と単位" },
+      { id: "progress-font-size", title: "画面幅を 0〜1 に直す: progress()" },
+      { id: "random-tilt", title: "1 枚ずつ傾きを変える: random()" },
+    ],
+  },
 ];
 
 export const LESSONS: readonly LessonMeta[] = TRACKS.flatMap((t) => t.lessons);
@@ -1218,6 +1290,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   typesetting: () => import("./typesetting.js").then((m) => m.typesettingTrack),
   "first-letter": () => import("./first-letter.js").then((m) => m.firstLetterTrack),
   "text-fine": () => import("./text-fine.js").then((m) => m.textFineTrack),
+  "text-metrics": () => import("./text-metrics.js").then((m) => m.textMetricsTrack),
   "text-effects": () => import("./text-effects.js").then((m) => m.textEffectsTrack),
   "white-space": () => import("./white-space.js").then((m) => m.whiteSpaceTrack),
   ruby: () => import("./ruby.js").then((m) => m.rubyTrack),
@@ -1279,7 +1352,9 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   layers: () => import("./layers.js").then((m) => m.layersTrack),
   "layers-in-practice": () => import("./layers-in-practice.js").then((m) => m.layersInPracticeTrack),
   "clip-mask": () => import("./clip-mask.js").then((m) => m.clipMaskTrack),
+  "shape-function": () => import("./shape-function.js").then((m) => m.shapeFunctionTrack),
   filters: () => import("./filters.js").then((m) => m.filtersTrack),
+  "cutout-effects": () => import("./cutout-effects.js").then((m) => m.cutoutEffectsTrack),
   forms: () => import("./forms.js").then((m) => m.formsTrack),
   "form-polish": () => import("./form-polish.js").then((m) => m.formPolishTrack),
   "form-states": () => import("./form-states.js").then((m) => m.formStatesTrack),
@@ -1290,12 +1365,15 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "transforms-3d": () => import("./transforms-3d.js").then((m) => m.transforms3dTrack),
   keyframes: () => import("./keyframes.js").then((m) => m.keyframesTrack),
   easing: () => import("./easing.js").then((m) => m.easingTrack),
+  "motion-path": () => import("./motion-path.js").then((m) => m.motionPathTrack),
   "entry-animations": () => import("./entry-animations.js").then((m) => m.entryAnimationsTrack),
+  "scroll-driven": () => import("./scroll-driven.js").then((m) => m.scrollDrivenTrack),
   "user-preferences": () => import("./user-preferences.js").then((m) => m.userPreferencesTrack),
   "registered-props": () => import("./registered-props.js").then((m) => m.registeredPropsTrack),
   "math-functions": () => import("./math-functions.js").then((m) => m.mathFunctionsTrack),
   "math-in-practice": () => import("./math-in-practice.js").then((m) => m.mathInPracticeTrack),
   "sibling-functions": () => import("./sibling-functions.js").then((m) => m.siblingFunctionsTrack),
+  "value-functions": () => import("./value-functions.js").then((m) => m.valueFunctionsTrack),
 };
 
 export function loadTrack(id: TrackId): Promise<Track> {

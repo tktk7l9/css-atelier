@@ -77,7 +77,7 @@ export const listMarkersTrack: Track = {
       id: "list-style-string",
       title: "印を文字に変える: list-style-type: \"✓ \"",
       explanation:
-        "<p><code>list-style-type</code> は印の種類を決めます。<code>disc</code>（塗りつぶした円）、<code>circle</code>（白抜きの円）、<code>square</code>（四角）、番号の <code>decimal</code> などの名前のほかに、<b>文字列</b>も指定できます。<code>list-style-type: \"✓ \"</code> と書くと、その文字列がそのまま印になります。印と文字の間をあけたいときは、文字列の中にスペースを入れます。</p><p>印の色は、項目の文字の色（<code>currentColor</code>）と同じです。印だけを選ぶ <code>::marker</code> もありますが、Safari では <code>color</code> と <code>font-size</code> しか効かず、<code>content</code> で印を変えることはできません。</p><p>主要ブラウザすべてで使えます（Baseline: 広く利用可能）。</p>",
+        "<p><code>list-style-type</code> は印の種類を決めます。<code>disc</code>（塗りつぶした円）、<code>circle</code>（白抜きの円）、<code>square</code>（四角）、番号の <code>decimal</code> などの名前のほかに、<b>文字列</b>も指定できます。<code>list-style-type: \"✓ \"</code> と書くと、その文字列がそのまま印になります。印と文字の間をあけたいときは、文字列の中にスペースを入れます。</p><p>印の色は、項目の文字の色（<code>currentColor</code>）と同じです。印だけを選ぶ <code>::marker</code> もありますが、Safari 27.2 以前では <code>color</code> と <code>font-size</code> しか効かず、<code>content</code> で印を変えられるのは 27.3（2026 年 12 月）からです。</p><p>主要ブラウザすべてで使えます（Baseline: 広く利用可能）。</p>",
       mdnPath: "/ja/docs/Web/CSS/Reference/Properties/list-style-type",
       viz: { concept: "none" },
       challenge: {
@@ -94,7 +94,7 @@ export const listMarkersTrack: Track = {
                 id: "f1",
                 prop: "list-style-type",
                 pattern: '^"[✓✔]',
-                message: "印がチェックマークになっていません（list-style-type に \"✓ \" のような文字列を指定します。::marker の content は Safari では効きません）",
+                message: "印がチェックマークになっていません（list-style-type に \"✓ \" のような文字列を指定します。::marker の content は、Safari 27.2 以前では効きません）",
               },
               {
                 kind: "computedMatches",
