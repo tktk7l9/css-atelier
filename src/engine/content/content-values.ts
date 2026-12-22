@@ -30,7 +30,7 @@ export const contentValuesTrack: Track = {
       id: "attr-content",
       title: "属性の値を表示する: attr()",
       explanation:
-        "<p><code>attr(data-count)</code> は、要素の属性の値を取り出す関数です。<code>::after</code> の <code>content</code> に書くと、HTML の <code>data-count=\"3\"</code> の値がそのまま表示されます。擬似要素の場合は、元の要素の属性を読みます。</p><p>同じ見た目の部品に、値だけ HTML から渡せるので、件数のバッジやツールチップの文などに使えます。生成された内容はスクリーンリーダーに確実には伝わらないので、大事な情報は HTML の本文に書きます。</p><p><code>content</code> での <code>attr()</code> は主要ブラウザすべてで使えます（Baseline: 広く利用可能）。<code>content</code> 以外のプロパティで使う書き方は、まだ実験的な機能です。</p>",
+        "<p><code>attr(data-count)</code> は、要素の属性の値を取り出す関数です。<code>::after</code> の <code>content</code> に書くと、HTML の <code>data-count=\"3\"</code> の値がそのまま表示されます。擬似要素の場合は、元の要素の属性を読みます。</p><p>同じ見た目の部品に、値だけ HTML から渡せるので、件数のバッジやツールチップの文などに使えます。生成された内容はスクリーンリーダーに確実には伝わらないので、大事な情報は HTML の本文に書きます。</p><p><code>content</code> での <code>attr()</code> は主要ブラウザすべてで使えます（Baseline: 広く利用可能）。単位や型を付けて <code>content</code> 以外のプロパティで使う書き方は、2026 年 12 月に主要ブラウザがそろいました（「HTML の値・割合・乱数を使う」のトラックで扱います）。</p>",
       mdnPath: "/ja/docs/Web/CSS/Reference/Values/attr",
       viz: { concept: "none" },
       challenge: {
