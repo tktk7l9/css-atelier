@@ -207,7 +207,7 @@ main {
 
 .track-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -233,6 +233,8 @@ main {
 }
 .track-card__title {
   margin: 0;
+  /* Titles hold long selector names such as ::file-selector-button. */
+  overflow-wrap: anywhere;
   font-weight: 700;
   font-size: 1.05rem;
 }
