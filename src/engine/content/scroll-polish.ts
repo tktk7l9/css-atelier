@@ -11,6 +11,16 @@ const LIST_HTML = `<ul data-id="list" class="list">${ITEMS}</ul>`;
 const LIST_CSS =
   ".list {\n  height: 180px;\n  margin: 0;\n  padding: 8px;\n  overflow-y: auto;\n  border: 1px solid #c5cde0;\n  list-style: none;\n}\n";
 
+const LOG_HTML =
+  '<div class="log">' +
+  ["10:02 集合場所は駅の東口です", "10:05 了解です。5 分前に着きます", "10:11 雨が降りそうなので、傘を持ってきてください", "10:12 ありがとうございます", "10:20 いま電車に乗りました", "10:31 東口に着きました"]
+    .map((t, i) => `<p data-id="m${i + 1}" class="message">${t}</p>`)
+    .join("") +
+  '<div data-id="end" class="end"></div></div>';
+
+const LOG_CSS = (extra: string): string =>
+  `.log {\n  height: 180px;\n  padding: 0 12px;\n  overflow-y: auto;\n  border: 1px solid #c5cde0;\n}\n.message {\n  margin: 12px 0;\n}\n/* 会話のいちばん下に置いた、高さ 1px の空の要素 */\n.end {\n  height: 1px;\n}\n${extra}`;
+
 const SHORT_HTML =
   '<div class="panes"><ul data-id="short" class="list"><li>項目 1</li><li>項目 2</li></ul>' +
   `<ul data-id="long" class="list">${ITEMS}</ul></div>`;
@@ -19,8 +29,8 @@ const SHORT_CSS = ".panes {\n  display: grid;\n  grid-template-columns: 1fr 1fr;
 
 export const scrollPolishTrack: Track = {
   id: "scroll-polish",
-  title: "スクロールの仕上げ（overscroll-behavior・scrollbar-gutter・scrollbar-color）",
-  summary: "overscroll-behavior で端まで来たスクロールが背後へ伝わるのを止め、scrollbar-gutter でスクロールバーの場所を空けておき、scrollbar-width と scrollbar-color で太さと色を決める。",
+  title: "スクロールの仕上げ（overscroll-behavior・scrollbar-gutter・scrollbar-color・overflow-anchor）",
+  summary: "overscroll-behavior で端まで来たスクロールが背後へ伝わるのを止め、scrollbar-gutter でスクロールバーの場所を空けておき、scrollbar-width と scrollbar-color で太さと色を決め、overflow-anchor で新しいメッセージが見える位置にとどめる。",
   emoji: "🛝",
   lessons: [
     {
@@ -85,6 +95,33 @@ export const scrollPolishTrack: Track = {
         ],
         hints: ["色は、つまみ、溝の順に 2 つ書きます", ".list {\n  scrollbar-width: thin;\n  scrollbar-color: #2f5fd0 #eef1f8;\n}"],
         solution: LIST_CSS + ".list {\n  scrollbar-width: thin;\n  scrollbar-color: #2f5fd0 #eef1f8;\n}\n",
+      },
+    },
+    {
+      id: "overflow-anchor-pin",
+      title: "新しいメッセージを見える位置に: overflow-anchor",
+      explanation:
+        "<p>読んでいる途中で上に中身が増えても文字が動かないよう、ブラウザは見えている要素を 1 つ選び、<b>その要素の位置を保って</b>います（スクロールアンカリング）。<code>overflow-anchor: none</code> を指定した要素は、その目印に選ばれません。</p><p>チャットのように下へ増えていく一覧では、これを逆に使えます。メッセージをすべて目印から外し、<b>いちばん下の小さな要素だけ</b>を残すと、メッセージが増えるたびに、その要素が見える位置にとどまります。つまり、下端まで送られた一覧は、スクリプトがなくても<b>下端に付いたまま</b>です。上へ戻って読んでいるあいだは目印が見えないので、勝手に下へ引き戻されることもありません。</p><p>高さが 0 の要素は目印にならないので、1px にします。最初に下端まで送る処理は、別に必要です。Baseline 2026（2026 年 9 月から主要ブラウザの最新版で利用可: Chrome 56 / Firefox 66 / Safari 27 以降）。</p>",
+      mdnPath: "/ja/docs/Web/CSS/Reference/Properties/overflow-anchor",
+      viz: { concept: "none" },
+      challenge: {
+        starterHTML: LOG_HTML,
+        starterCSS: LOG_CSS(""),
+        task: "下端まで読んだあとに新しいメッセージが届くと、下に隠れてしまいます。.message を overflow-anchor: none で目印から外し、.end は auto のままにして、下端に付いたままの会話にしよう。",
+        snapshot: { props: ["overflow-anchor", "height"] },
+        validators: [
+          {
+            kind: "allOf",
+            of: [
+              { kind: "computedEquals", id: "m1", prop: "overflow-anchor", value: "none", message: "メッセージが目印に選ばれるままです（.message に overflow-anchor: none）" },
+              { kind: "computedEquals", id: "m6", prop: "overflow-anchor", value: "none", message: "すべてのメッセージを目印から外しましょう（.message に overflow-anchor: none）" },
+              { kind: "computedEquals", id: "end", prop: "overflow-anchor", value: "auto", message: "いちばん下の .end まで目印から外れています（.end は overflow-anchor: auto のままにします）" },
+              { kind: "computedMatches", id: "end", prop: "height", pattern: "^(?!0px$)", message: ".end の高さは 1px のままにしましょう（0 だと目印になりません）" },
+            ],
+          },
+        ],
+        hints: ["目印に選ばせたくないのは .message だけです", ".message { overflow-anchor: none; }"],
+        solution: LOG_CSS(".message {\n  overflow-anchor: none;\n}\n"),
       },
     },
   ],
