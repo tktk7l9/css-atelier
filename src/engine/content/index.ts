@@ -81,6 +81,10 @@ import type { Lesson, LessonMeta, Track, TrackId, TrackMeta } from "./types.js";
  * the fine text adjustments; motion paths follow easing (with the same paused
  * frames as the keyframes); and scroll-driven animations follow the entry
  * animations, since both decide when a keyframe animation runs.
+ * Gradient borders and alpha() follow the background boxes, whose clip and
+ * origin they use again; outlined text follows the text effects; fallbacks for
+ * new CSS follow the feature queries; and copying, scaling and printing come
+ * last, on their own.
  *
  * This catalogue (titles, summaries, emoji and lesson titles) is all the first
  * screen needs, so it is the only content in the initial bundle. Each track's
@@ -285,6 +289,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "border-alpha",
+    title: "グラデーションの縁と半透明（border-area・alpha()）",
+    summary: "background-clip: border-area で背景を枠線の形だけに残し、alpha() で変数や文字の色から半透明の色を作る。2026 年に主要ブラウザがそろった書き方。",
+    emoji: "💠",
+    lessons: [
+      { id: "background-border-area", title: "グラデーションを縁だけに: border-area" },
+      { id: "alpha-tint", title: "変数の色を薄くする: alpha()" },
+      { id: "alpha-current-color", title: "背景が変わっても合う区切り線: alpha() と currentColor" },
+    ],
+  },
+  {
     id: "outline-shadow",
     title: "枠線と影（outline・box-shadow・border-radius）",
     summary: "outline で大きさを変えずに選択を示し、box-shadow を重ねて自然に浮かせ、border-radius で丸い写真とピル形のボタンを作る。",
@@ -369,6 +384,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "text-shadow", title: "明るい背景の上の白い文字に: text-shadow" },
       { id: "text-emphasis", title: "強調したい語に傍点を: text-emphasis" },
       { id: "text-transform", title: "英字の小見出しを大文字に: text-transform と letter-spacing" },
+    ],
+  },
+  {
+    id: "text-outline",
+    title: "文字の縁取り（-webkit-text-stroke・paint-order）",
+    summary: "-webkit-text-stroke で線だけの透けた文字を作り、paint-order で縁を文字の後ろへ回して、写真やグラフの上でも読める文字にする。",
+    emoji: "🖍️",
+    lessons: [
+      { id: "text-stroke-hollow", title: "線だけの透けた文字: -webkit-text-stroke" },
+      { id: "paint-order-text", title: "縁を文字の後ろへ回す: paint-order" },
+      { id: "paint-order-svg", title: "グラフの線に重なった文字を読ませる: SVG の stroke" },
     ],
   },
   {
@@ -887,13 +913,14 @@ export const TRACKS: readonly TrackMeta[] = [
   },
   {
     id: "scroll-polish",
-    title: "スクロールの仕上げ（overscroll-behavior・scrollbar-gutter・scrollbar-color）",
-    summary: "overscroll-behavior で端まで来たスクロールが背後へ伝わるのを止め、scrollbar-gutter でスクロールバーの場所を空けておき、scrollbar-width と scrollbar-color で太さと色を決める。",
+    title: "スクロールの仕上げ（overscroll-behavior・scrollbar-gutter・scrollbar-color・overflow-anchor）",
+    summary: "overscroll-behavior で端まで来たスクロールが背後へ伝わるのを止め、scrollbar-gutter でスクロールバーの場所を空けておき、scrollbar-width と scrollbar-color で太さと色を決め、overflow-anchor で新しいメッセージが見える位置にとどめる。",
     emoji: "🛝",
     lessons: [
       { id: "overscroll-behavior", title: "背後のページを動かさない: overscroll-behavior" },
       { id: "scrollbar-gutter", title: "バーの場所を空けておく: scrollbar-gutter" },
       { id: "scrollbar-color", title: "細く、色を合わせる: scrollbar-width と scrollbar-color" },
+      { id: "overflow-anchor-pin", title: "新しいメッセージを見える位置に: overflow-anchor" },
     ],
   },
   {
@@ -969,6 +996,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "supports-not", title: "古いブラウザ向けの指定を分ける: @supports not" },
       { id: "supports-selector", title: "セレクタの対応を調べる: selector()" },
       { id: "supports-or", title: "接頭辞つきも合わせて調べる: not と or" },
+    ],
+  },
+  {
+    id: "safe-fallbacks",
+    title: "新しい書き方の備え（2 行書き・at-rule()・revert-rule）",
+    summary: "古い値を先に書いて新しい値で上書きし、@supports at-rule() で @ 付きの機能の有無を調べ、revert-rule で「この行はなかったこと」にする。",
+    emoji: "🪂",
+    lessons: [
+      { id: "fallback-declaration", title: "古い値を先に書いておく: 同じプロパティを 2 行" },
+      { id: "supports-at-rule", title: "@ 付きの機能があるか調べる: at-rule()" },
+      { id: "revert-rule-hook", title: "変数がなければ、この行はなかったことに: revert-rule" },
     ],
   },
   {
@@ -1241,6 +1279,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "random-tilt", title: "1 枚ずつ傾きを変える: random()" },
     ],
   },
+  {
+    id: "fine-controls",
+    title: "コピー・拡大・印刷の細部（user-select・image-rendering・print-color-adjust）",
+    summary: "user-select: all でコードを 1 回で選べるようにし、image-rendering: pixelated でドット絵をくっきり拡大し、print-color-adjust で印刷しても棒グラフが消えないようにする。",
+    emoji: "🖨️",
+    lessons: [
+      { id: "user-select-all", title: "1 回で全部選べるコード: user-select: all" },
+      { id: "image-rendering-pixelated", title: "ドット絵をくっきり拡大する: image-rendering" },
+      { id: "print-color-exact", title: "印刷しても棒グラフを消さない: print-color-adjust" },
+    ],
+  },
 ];
 
 export const LESSONS: readonly LessonMeta[] = TRACKS.flatMap((t) => t.lessons);
@@ -1284,6 +1333,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   gradients: () => import("./gradients.js").then((m) => m.gradientsTrack),
   backgrounds: () => import("./backgrounds.js").then((m) => m.backgroundsTrack),
   "background-boxes": () => import("./background-boxes.js").then((m) => m.backgroundBoxesTrack),
+  "border-alpha": () => import("./border-alpha.js").then((m) => m.borderAlphaTrack),
   "outline-shadow": () => import("./outline-shadow.js").then((m) => m.outlineShadowTrack),
   "text-wrap": () => import("./text-wrap.js").then((m) => m.textWrapTrack),
   "text-overflow": () => import("./text-overflow.js").then((m) => m.textOverflowTrack),
@@ -1292,6 +1342,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "text-fine": () => import("./text-fine.js").then((m) => m.textFineTrack),
   "text-metrics": () => import("./text-metrics.js").then((m) => m.textMetricsTrack),
   "text-effects": () => import("./text-effects.js").then((m) => m.textEffectsTrack),
+  "text-outline": () => import("./text-outline.js").then((m) => m.textOutlineTrack),
   "white-space": () => import("./white-space.js").then((m) => m.whiteSpaceTrack),
   ruby: () => import("./ruby.js").then((m) => m.rubyTrack),
   "modern-selectors": () => import("./modern-selectors.js").then((m) => m.modernSelectorsTrack),
@@ -1349,6 +1400,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "style-queries": () => import("./style-queries.js").then((m) => m.styleQueriesTrack),
   "negative-margins": () => import("./negative-margins.js").then((m) => m.negativeMarginsTrack),
   supports: () => import("./supports.js").then((m) => m.supportsTrack),
+  "safe-fallbacks": () => import("./safe-fallbacks.js").then((m) => m.safeFallbacksTrack),
   layers: () => import("./layers.js").then((m) => m.layersTrack),
   "layers-in-practice": () => import("./layers-in-practice.js").then((m) => m.layersInPracticeTrack),
   "clip-mask": () => import("./clip-mask.js").then((m) => m.clipMaskTrack),
@@ -1369,6 +1421,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "entry-animations": () => import("./entry-animations.js").then((m) => m.entryAnimationsTrack),
   "scroll-driven": () => import("./scroll-driven.js").then((m) => m.scrollDrivenTrack),
   "user-preferences": () => import("./user-preferences.js").then((m) => m.userPreferencesTrack),
+  "fine-controls": () => import("./fine-controls.js").then((m) => m.fineControlsTrack),
   "registered-props": () => import("./registered-props.js").then((m) => m.registeredPropsTrack),
   "math-functions": () => import("./math-functions.js").then((m) => m.mathFunctionsTrack),
   "math-in-practice": () => import("./math-in-practice.js").then((m) => m.mathInPracticeTrack),

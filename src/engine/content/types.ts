@@ -67,6 +67,7 @@ export type TrackId =
   | "style-queries"
   | "negative-margins"
   | "supports"
+  | "safe-fallbacks"
   | "logical-props"
   | "writing-modes"
   | "logical-props-in-practice"
@@ -79,6 +80,7 @@ export type TrackId =
   | "gradients"
   | "backgrounds"
   | "background-boxes"
+  | "border-alpha"
   | "outline-shadow"
   | "text-wrap"
   | "text-overflow"
@@ -87,6 +89,7 @@ export type TrackId =
   | "text-fine"
   | "text-metrics"
   | "text-effects"
+  | "text-outline"
   | "white-space"
   | "ruby"
   | "subgrid"
@@ -114,7 +117,8 @@ export type TrackId =
   | "easing"
   | "motion-path"
   | "entry-animations"
-  | "user-preferences";
+  | "user-preferences"
+  | "fine-controls";
 
 /** Drives the 3D concept visualizer. `subjectId`/`containerId` tell the pure
  *  viz-map which element to read for box-model / flex / grid extraction; for
