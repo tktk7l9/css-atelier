@@ -87,6 +87,7 @@ export type TrackId =
   | "typesetting"
   | "first-letter"
   | "text-fine"
+  | "latin-text"
   | "text-metrics"
   | "text-effects"
   | "text-outline"
@@ -108,6 +109,7 @@ export type TrackId =
   | "forms"
   | "form-polish"
   | "form-states"
+  | "field-feedback"
   | "aria-states"
   | "details-disclosure"
   | "transitions"
@@ -117,7 +119,10 @@ export type TrackId =
   | "easing"
   | "motion-path"
   | "entry-animations"
+  | "page-transitions"
   | "user-preferences"
+  | "device-modes"
+  | "hand-feel"
   | "fine-controls";
 
 /** Drives the 3D concept visualizer. `subjectId`/`containerId` tell the pure
