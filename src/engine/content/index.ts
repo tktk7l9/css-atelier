@@ -85,6 +85,10 @@ import type { Lesson, LessonMeta, Track, TrackId, TrackMeta } from "./types.js";
  * origin they use again; outlined text follows the text effects; fallbacks for
  * new CSS follow the feature queries; and copying, scaling and printing come
  * last, on their own.
+ * English text inside a page follows the fine text adjustments (it narrows down
+ * hyphens: auto); what a field tells the user follows the form states; moving
+ * from page to page follows the entry animations; and contrast themes, notches
+ * and what a finger or the caret does follow the user preferences.
  *
  * This catalogue (titles, summaries, emoji and lesson titles) is all the first
  * screen needs, so it is the only content in the initial bundle. Each track's
@@ -362,6 +366,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "tabular-nums", title: "数字の幅をそろえる: font-variant-numeric" },
       { id: "line-break-strict", title: "行頭の小さな文字を避ける: line-break" },
       { id: "hyphens-auto", title: "英文を区切って折り返す: hyphens" },
+    ],
+  },
+  {
+    id: "latin-text",
+    title: "英文と記号の見た目（hyphenate-limit-chars・small-caps・font-synthesis）",
+    summary: "短い単語まで区切らない、大文字の略語を文になじませる、日本語をむりに斜めにしない。欧文が混じる文を整える。",
+    emoji: "🔡",
+    lessons: [
+      { id: "hyphenate-limit-chars", title: "短い単語は区切らない: hyphenate-limit-chars" },
+      { id: "all-small-caps", title: "大文字の略語を文になじませる: font-variant-caps" },
+      { id: "font-synthesis-style", title: "日本語をむりに斜めにしない: font-synthesis-style" },
     ],
   },
   {
@@ -1107,6 +1122,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "field-feedback",
+    title: "入力欄の様子を伝える（:focus-within・:out-of-range・:indeterminate）",
+    summary: "中の欄を選ぶと外の枠が光る、決めた範囲を外れた数字に印が付く、まだ選んでいない質問に案内を出す。どれも CSS だけで書く。",
+    emoji: "🔦",
+    lessons: [
+      { id: "focus-within-search", title: "中の欄を選んだら、外の枠を光らせる: :focus-within" },
+      { id: "out-of-range", title: "範囲を外れた数字に印を付ける: :out-of-range" },
+      { id: "indeterminate-radio", title: "まだ選んでいない質問に案内を出す: :indeterminate" },
+    ],
+  },
+  {
     id: "aria-states",
     title: "ARIA の状態で見た目を変える（aria-current・aria-expanded・aria-pressed）",
     summary: "aria-current=\"page\" で今のページに印を付け、aria-expanded で閉じた答えを隠して矢印を回し、aria-pressed で押されている切り替えボタンを塗りつぶす。見た目と読み上げを同じ属性からそろえる。",
@@ -1204,6 +1230,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "page-transitions",
+    title: "ページの切り替えをつなぐ（@view-transition・view-transition-name）",
+    summary: "リンクで移るときの切り替わりを、CSS だけでなめらかにする。同じ部品を名前でつなぎ、動きが苦手な人には使わない。",
+    emoji: "🚪",
+    lessons: [
+      { id: "view-transition-navigation", title: "ページの移動をなめらかに: @view-transition" },
+      { id: "view-transition-unique-names", title: "同じ部品をつなぐ名前: view-transition-name" },
+      { id: "view-transition-reduced-motion", title: "動きが苦手な人には使わない: @media で囲む" },
+    ],
+  },
+  {
     id: "scroll-driven",
     title: "スクロールに合わせて動かす（scroll()・view()・animation-range）",
     summary: "アニメーションを時間ではなくスクロールで進め、読んだ量を示すバー、見えてきたら現れるカード、最初の 100px だけで変わるヘッダーを、スクリプトなしで作る。",
@@ -1223,6 +1260,28 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "prefers-reduced-motion", title: "動きを減らす設定を尊重する: prefers-reduced-motion" },
       { id: "hover-media-feature", title: "ホバーできる端末だけ: @media (hover: hover)" },
       { id: "scroll-behavior", title: "なめらかなスクロールも設定に合わせる: scroll-behavior" },
+    ],
+  },
+  {
+    id: "device-modes",
+    title: "端末の設定と形に合わせる（forced-colors・prefers-contrast・safe-area）",
+    summary: "色を入れ替えるハイコントラストの表示でもボタンの形を残し、濃い文字を望む人に応え、画面の下の丸みをよける。",
+    emoji: "🌗",
+    lessons: [
+      { id: "forced-colors-border", title: "色が消えても形を残す: 透明な枠線" },
+      { id: "prefers-contrast-more", title: "濃い文字を望む人に応える: prefers-contrast: more" },
+      { id: "safe-area-inset", title: "画面の下の丸みをよける: env(safe-area-inset-bottom)" },
+    ],
+  },
+  {
+    id: "hand-feel",
+    title: "手ざわりを整える（touch-action・caret-color・resize）",
+    summary: "指で動かす部品とページのスクロールを両立させ、入力の位置を見つけやすくし、入力欄を広げる向きを決める。",
+    emoji: "🖐️",
+    lessons: [
+      { id: "touch-action-pan-y", title: "横になぞる部品と、縦のスクロールを両立: touch-action" },
+      { id: "caret-color", title: "入力の位置を見つけやすく: caret-color" },
+      { id: "resize-vertical", title: "入力欄を広げる向きを決める: resize: vertical" },
     ],
   },
   {
@@ -1340,6 +1399,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   typesetting: () => import("./typesetting.js").then((m) => m.typesettingTrack),
   "first-letter": () => import("./first-letter.js").then((m) => m.firstLetterTrack),
   "text-fine": () => import("./text-fine.js").then((m) => m.textFineTrack),
+  "latin-text": () => import("./latin-text.js").then((m) => m.latinTextTrack),
   "text-metrics": () => import("./text-metrics.js").then((m) => m.textMetricsTrack),
   "text-effects": () => import("./text-effects.js").then((m) => m.textEffectsTrack),
   "text-outline": () => import("./text-outline.js").then((m) => m.textOutlineTrack),
@@ -1410,6 +1470,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   forms: () => import("./forms.js").then((m) => m.formsTrack),
   "form-polish": () => import("./form-polish.js").then((m) => m.formPolishTrack),
   "form-states": () => import("./form-states.js").then((m) => m.formStatesTrack),
+  "field-feedback": () => import("./field-feedback.js").then((m) => m.fieldFeedbackTrack),
   "aria-states": () => import("./aria-states.js").then((m) => m.ariaStatesTrack),
   "details-disclosure": () => import("./details-disclosure.js").then((m) => m.detailsDisclosureTrack),
   transitions: () => import("./transitions.js").then((m) => m.transitionsTrack),
@@ -1419,8 +1480,11 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   easing: () => import("./easing.js").then((m) => m.easingTrack),
   "motion-path": () => import("./motion-path.js").then((m) => m.motionPathTrack),
   "entry-animations": () => import("./entry-animations.js").then((m) => m.entryAnimationsTrack),
+  "page-transitions": () => import("./page-transitions.js").then((m) => m.pageTransitionsTrack),
   "scroll-driven": () => import("./scroll-driven.js").then((m) => m.scrollDrivenTrack),
   "user-preferences": () => import("./user-preferences.js").then((m) => m.userPreferencesTrack),
+  "device-modes": () => import("./device-modes.js").then((m) => m.deviceModesTrack),
+  "hand-feel": () => import("./hand-feel.js").then((m) => m.handFeelTrack),
   "fine-controls": () => import("./fine-controls.js").then((m) => m.fineControlsTrack),
   "registered-props": () => import("./registered-props.js").then((m) => m.registeredPropsTrack),
   "math-functions": () => import("./math-functions.js").then((m) => m.mathFunctionsTrack),
