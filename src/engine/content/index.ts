@@ -790,6 +790,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "mixed-direction",
+    title: "右から左の言葉が混ざるとき（:dir()・unicode-bidi）",
+    summary: "アラビア語のように右から左へ書く言葉が、日本語の画面に入ってきたとき。矢印の向き、名前の後ろの数字、行ごとの始まりを直す。",
+    emoji: "🔀",
+    lessons: [
+      { id: "dir-arrow", title: "文字の向きで矢印を返す: :dir()" },
+      { id: "bidi-isolate", title: "名前と数字の順番を守る: unicode-bidi: isolate" },
+      { id: "bidi-plaintext", title: "行ごとに向きを決める: unicode-bidi: plaintext" },
+    ],
+  },
+  {
     id: "positioning",
     title: "絶対配置（absolute・inset）",
     summary: "position: absolute と inset・論理的な inset で、要素を基準の箱の角や全体にぴたりと重ねる。",
@@ -1258,6 +1269,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "layered-motion",
+    title: "動きを重ねる（animation-composition・2 つの動き）",
+    summary: "傾けたまま揺らす、浮かせながら色も変える、上と右へ同時に動かす。片方がもう片方を消してしまうときの直し方。",
+    emoji: "🎈",
+    lessons: [
+      { id: "composition-add", title: "傾けたまま揺らす: animation-composition: add" },
+      { id: "two-animations", title: "動きを 2 つ付ける: animation をカンマで並べる" },
+      { id: "composition-two", title: "上と右へ同時に: 同じプロパティを動かす 2 つの動き" },
+    ],
+  },
+  {
     id: "motion-path",
     title: "道に沿って置く・動かす（offset-path）",
     summary: "offset-path で道を決め、offset-distance でその上のどこに置くかを指定する。円の縁に印を付け、offset-rotate で向きをそろえ、曲がった道の上を動かす。",
@@ -1374,6 +1396,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "abs-distance", title: "真ん中から離れるほど薄く: abs()" },
       { id: "sign-direction", title: "左右で向きを変える: sign()" },
       { id: "hypot-link", title: "2 つの点を線で結ぶ: hypot() と atan2()" },
+    ],
+  },
+  {
+    id: "log-scale",
+    title: "桁の違う数を見せる（log()・exp()）",
+    summary: "100 人と 100 万人を同じグラフに並べる、人気のタグを大きくしすぎない、古い印ほどゆっくり薄くする。大きさの開きを、関数 1 つでならす。",
+    emoji: "🪵",
+    lessons: [
+      { id: "log-bars", title: "100 と 100 万を並べる: log()" },
+      { id: "log-tags", title: "人気のタグを大きくしすぎない: log() と文字の大きさ" },
+      { id: "exp-fade", title: "古いほどゆっくり薄く: exp()" },
     ],
   },
   {
@@ -1498,6 +1531,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "writing-modes": () => import("./writing-modes.js").then((m) => m.writingModesTrack),
   "logical-props-in-practice": () =>
     import("./logical-props-in-practice.js").then((m) => m.logicalPropsInPracticeTrack),
+  "mixed-direction": () => import("./mixed-direction.js").then((m) => m.mixedDirectionTrack),
   positioning: () => import("./positioning.js").then((m) => m.positioningTrack),
   "fixed-position": () => import("./fixed-position.js").then((m) => m.fixedPositionTrack),
   hiding: () => import("./hiding.js").then((m) => m.hidingTrack),
@@ -1542,6 +1576,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "transforms-3d": () => import("./transforms-3d.js").then((m) => m.transforms3dTrack),
   keyframes: () => import("./keyframes.js").then((m) => m.keyframesTrack),
   easing: () => import("./easing.js").then((m) => m.easingTrack),
+  "layered-motion": () => import("./layered-motion.js").then((m) => m.layeredMotionTrack),
   "motion-path": () => import("./motion-path.js").then((m) => m.motionPathTrack),
   "entry-animations": () => import("./entry-animations.js").then((m) => m.entryAnimationsTrack),
   "page-transitions": () => import("./page-transitions.js").then((m) => m.pageTransitionsTrack),
@@ -1554,6 +1589,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "math-functions": () => import("./math-functions.js").then((m) => m.mathFunctionsTrack),
   "math-in-practice": () => import("./math-in-practice.js").then((m) => m.mathInPracticeTrack),
   "math-distance": () => import("./math-distance.js").then((m) => m.mathDistanceTrack),
+  "log-scale": () => import("./log-scale.js").then((m) => m.logScaleTrack),
   "sibling-functions": () => import("./sibling-functions.js").then((m) => m.siblingFunctionsTrack),
   "value-functions": () => import("./value-functions.js").then((m) => m.valueFunctionsTrack),
 };
