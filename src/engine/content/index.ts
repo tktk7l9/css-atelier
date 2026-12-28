@@ -89,6 +89,10 @@ import type { Lesson, LessonMeta, Track, TrackId, TrackMeta } from "./types.js";
  * hyphens: auto); what a field tells the user follows the form states; moving
  * from page to page follows the entry animations; and contrast themes, notches
  * and what a finger or the caret does follow the user preferences.
+ * SVG strokes, text and parts follow the text outlines (the first SVG strokes);
+ * lh and rlh follow the icons, whose last lesson uses 1lh; Latin letters inside
+ * Japanese text follow the Latin text track; and distances and directions follow
+ * the maths in practice.
  *
  * This catalogue (titles, summaries, emoji and lesson titles) is all the first
  * screen needs, so it is the only content in the initial bundle. Each track's
@@ -380,6 +384,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "mixed-text",
+    title: "和文と英数字を混ぜる（text-autospace・font-family の順番）",
+    summary: "漢字やかなと英数字のあいだを少しあける、型番ではあけない、英数字だけ別の書体にする。日本語の文によくある混ぜ書きを整える。",
+    emoji: "🈴",
+    lessons: [
+      { id: "text-autospace-normal", title: "和文と英数字のあいだを少しあける: text-autospace" },
+      { id: "text-autospace-off", title: "型番ではあけない: text-autospace: no-autospace" },
+      { id: "font-latin-first", title: "英数字だけ別の書体にする: font-family の順番" },
+    ],
+  },
+  {
     id: "text-metrics",
     title: "文字の高さに合わせる（text-box・cap・font-size-adjust）",
     summary: "行の高さに含まれる上下のすき間を text-box で切り取り、アイコンを大文字の高さ（1cap）にそろえ、書体が混ざっても小文字の高さを font-size-adjust でそろえる。",
@@ -410,6 +425,28 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "text-stroke-hollow", title: "線だけの透けた文字: -webkit-text-stroke" },
       { id: "paint-order-text", title: "縁を文字の後ろへ回す: paint-order" },
       { id: "paint-order-svg", title: "グラフの線に重なった文字を読ませる: SVG の stroke" },
+    ],
+  },
+  {
+    id: "svg-strokes",
+    title: "SVG の線（stroke-dasharray・vector-effect）",
+    summary: "見込みの線を破線に、達成率を輪の長さに、引きのばしたグラフの線を同じ太さに。画像を作り直さず、CSS で線を整える。",
+    emoji: "📈",
+    lessons: [
+      { id: "stroke-dash-forecast", title: "見込みの線を破線にする: stroke-dasharray" },
+      { id: "stroke-ring", title: "達成率を輪の長さで見せる: stroke-dasharray と pathLength" },
+      { id: "non-scaling-stroke", title: "引きのばしても線の太さを保つ: vector-effect" },
+    ],
+  },
+  {
+    id: "svg-in-css",
+    title: "SVG の文字と部品（text-anchor・transform-box・fill）",
+    summary: "輪の真ん中に数字を置く、部品をその場で回す、属性で付いた色を変える。HTML の要素とは勝手が違うところを押さえる。",
+    emoji: "⚙️",
+    lessons: [
+      { id: "svg-text-center", title: "輪の真ん中に数字を置く: text-anchor と dominant-baseline" },
+      { id: "svg-transform-box", title: "部品をその場で回す: transform-box: fill-box" },
+      { id: "svg-fill-override", title: "属性で付いた色を CSS で変える: fill" },
     ],
   },
   {
@@ -586,6 +623,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "inline-flex-icon", title: "アイコンと文字の中心をそろえる: inline-flex" },
       { id: "icon-em", title: "アイコンを文字の大きさに合わせる: 1em" },
       { id: "icon-first-line", title: "複数行の文の 1 行目にそろえる: flex-start と 1lh" },
+    ],
+  },
+  {
+    id: "line-rhythm",
+    title: "行の高さをものさしにする（lh・rlh）",
+    summary: "「3 行分の高さ」「1 行ごとの罫線」「2 行分の見出し」を、px に直さずそのまま書く。文字の大きさが変わってもずれない。",
+    emoji: "📓",
+    lessons: [
+      { id: "lh-preview", title: "ちょうど 3 行分だけ見せる: max-height: 3lh" },
+      { id: "lh-ruled-paper", title: "罫線を文字の行に合わせる: background-size: 100% 1lh" },
+      { id: "rlh-heading", title: "見出しのあとも行をそろえる: rlh" },
     ],
   },
   {
@@ -924,6 +972,7 @@ export const TRACKS: readonly TrackMeta[] = [
     lessons: [
       { id: "snap-type-align", title: "カルーセルを止める: scroll-snap-type と scroll-snap-align" },
       { id: "snap-padding", title: "固定ヘッダーの下に止める: scroll-padding" },
+      { id: "snap-stop-always", title: "1 枚ずつ必ず止める: scroll-snap-stop" },
     ],
   },
   {
@@ -1317,6 +1366,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "math-distance",
+    title: "離れ具合を計算する（abs()・sign()・hypot()）",
+    summary: "真ん中から離れるほど薄くする、左右で向きを変える、2 つの点を線で結ぶ。距離と向きの計算を CSS だけで済ませる。",
+    emoji: "📡",
+    lessons: [
+      { id: "abs-distance", title: "真ん中から離れるほど薄く: abs()" },
+      { id: "sign-direction", title: "左右で向きを変える: sign()" },
+      { id: "hypot-link", title: "2 つの点を線で結ぶ: hypot() と atan2()" },
+    ],
+  },
+  {
     id: "sibling-functions",
     title: "兄弟の番号を計算に使う（sibling-index()・sibling-count()）",
     summary: "sibling-index() で自分が何番目かを calc() に入れて幅や遅れを変え、sibling-count() で兄弟の数に合わせて円の上に等間隔に並べる。",
@@ -1400,9 +1460,12 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "first-letter": () => import("./first-letter.js").then((m) => m.firstLetterTrack),
   "text-fine": () => import("./text-fine.js").then((m) => m.textFineTrack),
   "latin-text": () => import("./latin-text.js").then((m) => m.latinTextTrack),
+  "mixed-text": () => import("./mixed-text.js").then((m) => m.mixedTextTrack),
   "text-metrics": () => import("./text-metrics.js").then((m) => m.textMetricsTrack),
   "text-effects": () => import("./text-effects.js").then((m) => m.textEffectsTrack),
   "text-outline": () => import("./text-outline.js").then((m) => m.textOutlineTrack),
+  "svg-strokes": () => import("./svg-strokes.js").then((m) => m.svgStrokesTrack),
+  "svg-in-css": () => import("./svg-in-css.js").then((m) => m.svgInCssTrack),
   "white-space": () => import("./white-space.js").then((m) => m.whiteSpaceTrack),
   ruby: () => import("./ruby.js").then((m) => m.rubyTrack),
   "modern-selectors": () => import("./modern-selectors.js").then((m) => m.modernSelectorsTrack),
@@ -1419,6 +1482,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "flex-patterns": () => import("./flex-patterns.js").then((m) => m.flexPatternsTrack),
   "flex-sizing": () => import("./flex-sizing.js").then((m) => m.flexSizingTrack),
   "icon-alignment": () => import("./icon-alignment.js").then((m) => m.iconAlignmentTrack),
+  "line-rhythm": () => import("./line-rhythm.js").then((m) => m.lineRhythmTrack),
   grid: () => import("./grid.js").then((m) => m.gridTrack),
   "grid-alignment": () => import("./grid-alignment.js").then((m) => m.gridAlignmentTrack),
   "grid-patterns": () => import("./grid-patterns.js").then((m) => m.gridPatternsTrack),
@@ -1489,6 +1553,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "registered-props": () => import("./registered-props.js").then((m) => m.registeredPropsTrack),
   "math-functions": () => import("./math-functions.js").then((m) => m.mathFunctionsTrack),
   "math-in-practice": () => import("./math-in-practice.js").then((m) => m.mathInPracticeTrack),
+  "math-distance": () => import("./math-distance.js").then((m) => m.mathDistanceTrack),
   "sibling-functions": () => import("./sibling-functions.js").then((m) => m.siblingFunctionsTrack),
   "value-functions": () => import("./value-functions.js").then((m) => m.valueFunctionsTrack),
 };
