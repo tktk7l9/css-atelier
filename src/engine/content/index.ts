@@ -351,6 +351,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "underline-details",
+    title: "下線を使い分ける（波線・位置・途切れ）",
+    summary: "見直してほしい所に波線を引く、小さな添え字に線が重ならないよう下げる、アンダーバーが読めるように線の途切れ方を変える。",
+    emoji: "〰️",
+    lessons: [
+      { id: "underline-wavy", title: "見直しの印に波線を引く: text-decoration の 3 つの値" },
+      { id: "underline-under", title: "添え字の下に線を引く: text-underline-position: under" },
+      { id: "underline-skip-ink", title: "アンダーバーを読めるようにする: 下線を離して途切れさせない" },
+    ],
+  },
+  {
     id: "first-letter",
     title: "段落の始まりを飾る（::first-letter・::first-line・::selection）",
     summary: "::first-letter で 1 文字目を大きく落とし、::first-line で 1 行目だけを変え、::selection で選択した文字の色を変える。どれも書ける値が限られる擬似要素を使い分ける。",
@@ -512,6 +523,17 @@ export const TRACKS: readonly TrackMeta[] = [
       { id: "before-content", title: "飾りを足す: ::before と content" },
       { id: "after-attribute", title: "外部リンクに印を付ける: [href^=…]::after" },
       { id: "counter-chapters", title: "番号を自動で振る: counter-reset と counter()" },
+    ],
+  },
+  {
+    id: "nested-numbers",
+    title: "番号の振り方をもっと（counters()・counter-set）",
+    summary: "手順の中の手順に「2-1」と番号を振る、途中の巻を飛ばして 10 から続ける、3 位から 1 位へ数え下ろす。どれも HTML に数字を書かずにできる。",
+    emoji: "🪹",
+    lessons: [
+      { id: "counters-nested", title: "2-1、2-2 と入れ子に振る: counters()" },
+      { id: "counter-set-jump", title: "途中から 10 に飛ばす: counter-set" },
+      { id: "counter-countdown", title: "3 位から数え下ろす: 負の counter-increment" },
     ],
   },
   {
@@ -1149,6 +1171,17 @@ export const TRACKS: readonly TrackMeta[] = [
     ],
   },
   {
+    id: "mask-placement",
+    title: "型紙を並べて切り抜く（mask-size・mask-position）",
+    summary: "1 つの丸い穴をくり返して半券のギザギザを作る、左右の縁に半円の切り込みを入れる、はんぱな切れ端をなくす。画像は使わない。",
+    emoji: "🎟️",
+    lessons: [
+      { id: "mask-size-notches", title: "穴を並べてギザギザにする: mask-size" },
+      { id: "mask-position-sides", title: "左右に半円の切り込み: mask-position" },
+      { id: "mask-repeat-round", title: "はんぱな穴をなくす: mask-repeat: round" },
+    ],
+  },
+  {
     id: "forms",
     title: "フォームの見た目",
     summary: "accent-color・appearance・:user-invalid で、フォーム部品をブランドに合わせて使いやすく。",
@@ -1490,6 +1523,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "text-wrap": () => import("./text-wrap.js").then((m) => m.textWrapTrack),
   "text-overflow": () => import("./text-overflow.js").then((m) => m.textOverflowTrack),
   typesetting: () => import("./typesetting.js").then((m) => m.typesettingTrack),
+  "underline-details": () => import("./underline-details.js").then((m) => m.underlineDetailsTrack),
   "first-letter": () => import("./first-letter.js").then((m) => m.firstLetterTrack),
   "text-fine": () => import("./text-fine.js").then((m) => m.textFineTrack),
   "latin-text": () => import("./latin-text.js").then((m) => m.latinTextTrack),
@@ -1505,6 +1539,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "has-patterns": () => import("./has-patterns.js").then((m) => m.hasPatternsTrack),
   specificity: () => import("./specificity.js").then((m) => m.specificityTrack),
   "generated-content": () => import("./generated-content.js").then((m) => m.generatedContentTrack),
+  "nested-numbers": () => import("./nested-numbers.js").then((m) => m.nestedNumbersTrack),
   "list-markers": () => import("./list-markers.js").then((m) => m.listMarkersTrack),
   "content-values": () => import("./content-values.js").then((m) => m.contentValuesTrack),
   "attribute-selectors": () => import("./attribute-selectors.js").then((m) => m.attributeSelectorsTrack),
@@ -1565,6 +1600,7 @@ const LOADERS: Record<TrackId, () => Promise<Track>> = {
   "shape-function": () => import("./shape-function.js").then((m) => m.shapeFunctionTrack),
   filters: () => import("./filters.js").then((m) => m.filtersTrack),
   "cutout-effects": () => import("./cutout-effects.js").then((m) => m.cutoutEffectsTrack),
+  "mask-placement": () => import("./mask-placement.js").then((m) => m.maskPlacementTrack),
   forms: () => import("./forms.js").then((m) => m.formsTrack),
   "form-polish": () => import("./form-polish.js").then((m) => m.formPolishTrack),
   "form-states": () => import("./form-states.js").then((m) => m.formStatesTrack),
