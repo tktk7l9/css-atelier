@@ -15,6 +15,12 @@ const LIST_HTML =
 const LIST_CSS = (extra: string): string =>
   `.list {\n  height: 220px;\n  width: 240px;\n  overflow-y: auto;\n  scroll-snap-type: y mandatory;\n${extra}}\n.bar {\n  position: sticky;\n  top: 0;\n  height: 48px;\n  padding: 12px;\n  color: #fff;\n  background: #18203a;\n}\n.item {\n  scroll-snap-align: start;\n  height: 160px;\n  padding: 12px;\n  border-bottom: 1px solid #dbe4fb;\n  font-size: 24px;\n}\n`;
 
+const STEPS_HTML =
+  '<div class="steps"><section data-id="step1" class="step">1. 箱から出す</section><section data-id="step2" class="step">2. 電池を入れる</section><section data-id="step3" class="step">3. 時刻を合わせる</section><section data-id="step4" class="step">4. 壁に掛ける</section></div>';
+
+const STEPS_CSS = (extra: string): string =>
+  `.steps {\n  display: flex;\n  width: 260px;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}\n.step {\n  flex: 0 0 100%;\n  box-sizing: border-box;\n  height: 140px;\n  padding: 16px;\n  border: 1px solid #8fa6de;\n  background: #eef1f8;\n  scroll-snap-align: start;\n${extra}}\n`;
+
 export const scrollSnapTrack: Track = {
   id: "scroll-snap",
   title: "スクロールスナップ",
@@ -62,6 +68,32 @@ export const scrollSnapTrack: Track = {
         ],
         hints: ["余白はスクロールするコンテナ（.list）の側に指定します", "scroll-padding-top: 48px;"],
         solution: LIST_CSS("  scroll-padding-top: 48px;\n"),
+      },
+    },
+    {
+      id: "snap-stop-always",
+      title: "1 枚ずつ必ず止める: scroll-snap-stop",
+      explanation:
+        "<p><code>scroll-snap-type: x mandatory</code> にしても、勢いよく払うと<b>何枚も通り過ぎて</b>から止まります。使い方の説明や申し込みの手順のように、順番に見てほしいものでは、途中が読まれないままになります。</p><p>子要素に <code>scroll-snap-stop: always</code> を付けると、どんなに速く払っても、<b>次の 1 枚で必ず止まります</b>。写真のように、まとめて流してよいものでは、はじめの値の <code>normal</code> のほうが使いやすいので、分けて使います。</p><p>主要ブラウザすべてで使えます（Baseline: 広く利用可能）。</p>",
+      mdnPath: "/ja/docs/Web/CSS/Reference/Properties/scroll-snap-stop",
+      viz: { concept: "none" },
+      challenge: {
+        starterHTML: STEPS_HTML,
+        starterCSS: STEPS_CSS(""),
+        task: "使い方の説明が、勢いよく払うと何枚も飛ばされます。.step に 1 行足して、1 回の操作で必ず次の 1 枚に止まるようにしよう。",
+        snapshot: { props: ["scroll-snap-stop", "scroll-snap-align"] },
+        validators: [
+          {
+            kind: "allOf",
+            of: [
+              { kind: "computedEquals", id: "step2", prop: "scroll-snap-stop", value: "always", message: "2 枚目を通り過ぎてしまいます（止まる側の .step に scroll-snap-stop: always）" },
+              { kind: "computedEquals", id: "step3", prop: "scroll-snap-stop", value: "always", message: "3 枚目を通り過ぎてしまいます（すべての .step に scroll-snap-stop: always）" },
+              { kind: "computedMatches", id: "step2", prop: "scroll-snap-align", pattern: "^start( start)?$", message: "止まる位置（scroll-snap-align: start）は残しておきましょう" },
+            ],
+          },
+        ],
+        hints: ["スクロールする箱ではなく、止まってほしい 1 枚 1 枚の側に指定します", "scroll-snap-stop: always;"],
+        solution: STEPS_CSS("  scroll-snap-stop: always;\n"),
       },
     },
   ],
